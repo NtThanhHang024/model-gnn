@@ -41,16 +41,27 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            loadComponent('navbar-container', 'components/navbar.html');
-            loadComponent('hero-container', 'components/hero.html');
-            loadComponent('about-container', 'components/about.html');
-            loadComponent('values-container', 'components/values.html');
-            loadComponent('strengths-limitations-container', 'components/strengths_limitations.html');
-            loadComponent('journey-goals-container', 'components/journey_goals.html');
-            loadComponent('contact-container', 'components/contact.html');
-            loadComponent('footer-container', 'components/footer.html');
-            loadComponent('chatbot-container', 'components/chatbot.html');
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadComponent('navbar-container', 'components/navbar.html');
+            await loadComponent('hero-container', 'components/hero.html');
+            await loadComponent('about-container', 'components/about.html');
+            await loadComponent('values-container', 'components/values.html');
+            await loadComponent('strengths-limitations-container', 'components/strengths_limitations.html');
+            await loadComponent('journey-goals-container', 'components/journey_goals.html');
+            await loadComponent('contact-container', 'components/contact.html');
+            await loadComponent('footer-container', 'components/footer.html');
+            await loadComponent('chatbot-container', 'components/chatbot.html');
+
+            // Manually trigger observer for all elements after all components are loaded
+            // This ensures elements already in view are animated immediately
+            document.querySelectorAll('.observe').forEach(el => {
+                // Ensure the element is observed
+                observer.observe(el);
+                // Immediately add 'visible' class if it's already in the viewport
+                if (el.getBoundingClientRect().top < window.innerHeight && el.getBoundingClientRect().bottom > 0) {
+                    el.classList.add('visible');
+                }
+            });
         });
     </script>
 </body>

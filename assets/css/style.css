@@ -13,12 +13,17 @@
     --gray: #6c757d;
 }
 
+html, body {
+    height: 100%; /* Ensure html and body take full viewport height */
+}
+
 body {
     font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     background: var(--light);
     color: var(--dark);
     overflow-x: hidden;
     padding-top: 70px;
+    min-height: 100vh; /* Ensure body is at least viewport height */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -285,7 +290,7 @@ h1, h2, h3 {
 
 /* Sections */
 section {
-    min-height: auto;
+    min-height: 100vh; /* Ensure each section takes at least full viewport height */
     padding: 80px 20px;
 }
 
