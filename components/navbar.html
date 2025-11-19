@@ -1,0 +1,47 @@
+<nav class="navbar">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-brain text-2xl text-primary"></i>
+            <span class="font-bold text-xl">
+                <span class="lang-content lang-vi active-inline">Thanh Hằng</span>
+                <span class="lang-content lang-en">Thanh Hang</span>
+            </span>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-menu flex items-center gap-6">
+            <a href="#home" class="nav-link active">
+                <span class="lang-content lang-vi active-inline">Trang chủ</span>
+                <span class="lang-content lang-en">Home</span>
+            </a>
+            <a href="#about" class="nav-link">
+                <span class="lang-content lang-vi active-inline">Về tôi</span>
+                <span class="lang-content lang-en">About</span>
+            </a>
+            <a href="#values" class="nav-link">
+                <span class="lang-content lang-vi active-inline">Giá trị</span>
+                <span class="lang-content lang-en">Values</span>
+            </a>
+            <a href="#journey" class="nav-link">
+                <span class="lang-content lang-vi active-inline">Hành trình</span>
+                <span class="lang-content lang-en">Journey</span>
+            </a>
+            <a href="sanpham.html" class="nav-link">
+                <span class="lang-content lang-vi active-inline">Sản phẩm</span>
+                <span class="lang-content lang-en">Products</span>
+            </a>
+            <a href="#contact" class="nav-link">
+                <span class="lang-content lang-vi active-inline">Liên hệ</span>
+                <span class="lang-content lang-en">Contact</span>
+            </a>
+
+            <div class="flex gap-2">
+                <button class="lang-btn active" onclick="switchLanguage('vi')" style="border-radius: 8px 0 0 8px;">VI</button>
+                <button class="lang-btn" onclick="switchLanguage('en')" style="border-radius: 0 8px 8px 0;">EN</button>
+            </div>
+        </div>
+    </div>
+</nav>

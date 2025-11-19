@@ -1,0 +1,31 @@
+<!-- Chatbot Button -->
+<button class="chatbot-btn" onclick="toggleChat()">
+    <i class="fa-solid fa-message"></i>
+</button>
+
+<!-- Chat Modal -->
+<div class="chat-modal" id="chatModal">
+    <div class="chat-header">
+        <div>
+            <h3 class="font-bold text-lg">
+                <i class="fa-solid fa-robot mr-2"></i>
+                <span class="lang-content lang-vi active-inline">AI Assistant</span>
+                <span class="lang-content lang-en">AI Assistant</span>
+            </h3>
+            <p class="text-sm opacity-90">
+                <span class="lang-content lang-vi active-inline">Hỏi tôi bất cứ điều gì!</span>
+                <span class="lang-content lang-en">Ask me anything!</span>
+            </p>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-container">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleKeyPress(event)">
+        <button class="chat-send" onclick="sendMessage()" id="sendBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </div>
+</div>

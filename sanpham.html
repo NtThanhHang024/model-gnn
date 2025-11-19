@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm - Dự báo thời tiết</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #00d4aa;
+            --secondary: #0077ff;
+            --dark: #0a0e27;
+            --light: #f8f9fa;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            padding-top: 70px;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        .nav-link {
+            position: relative;
+            padding: 8px 16px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-brain text-2xl text-primary"></i>
+                <a href="index.html" class="font-bold text-xl">
+                    <span>Thanh Hằng</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="index.html#home" class="nav-link">Trang chủ</a>
+                <a href="index.html#about" class="nav-link">Về tôi</a>
+                <a href="index.html#values" class="nav-link">Giá trị</a>
+                <a href="index.html#journey" class="nav-link">Hành trình</a>
+                <a href="sanpham.html" class="nav-link active">Sản phẩm</a>
+                <a href="index.html#contact" class="nav-link">Liên hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="visualization" class="py-20">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-4xl lg:text-5xl font-black text-center mb-12">
+                <span class="gradient-text">Dự báo thời tiết sử dụng GNN</span>
+            </h2>
+            <div class="bg-white p-8 rounded-3xl shadow-lg">
+                <canvas id="weatherChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const ctx = document.getElementById('weatherChart').getContext('2d');
+        const weatherChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'],
+                datasets: [{
+                    label: 'Nhiệt độ dự báo (°C)',
+                    data: [28, 30, 32, 31, 29, 27, 26],
+                    backgroundColor: 'rgba(0, 212, 170, 0.2)',
+                    borderColor: 'rgba(0, 212, 170, 1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                }, {
+                    label: 'Nhiệt độ thực tế (°C)',
+                    data: [27, 29, 33, 30, 30, 28, 25],
+                    backgroundColor: 'rgba(0, 119, 255, 0.2)',
+                    borderColor: 'rgba(0, 119, 255, 1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Dự báo nhiệt độ trong tuần'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
