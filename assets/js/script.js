@@ -11,16 +11,19 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', eve
 });
 
 // Language switching
-let currentLang = 'vi';
+let currentLang = localStorage.getItem('currentLang') || 'vi'; // Initialize from local storage or default to 'vi'
 
 function switchLanguage(lang) {
     currentLang = lang;
+    localStorage.setItem('currentLang', lang); // Store language preference
 
     // Update lang buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('active');
+        if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+        }
     });
-    event.target.classList.add('active');
 
     // Hide all language content
     document.querySelectorAll('.lang-content').forEach(el => {
@@ -247,3 +250,12 @@ function handleKeyPress(event) {
         sendMessage();
     }
 }
+// Initialize language on page load
+document.addEventListener('DOMContentLoaded', () => {
+    switchLanguage(currentLang); // Call switchLanguage on page load to set initial state
+    // Set initial placeholder for chat input if it exists
+    const chatInput = document.getElementById('chatInput');
+    if (chatInput) {
+        chatInput.placeholder = currentLang === 'vi' ? 'Nhập tin nhắn...' : 'Type a message...';
+    }
+});
